@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VigilSiddhi Transcoder | User Manual</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00A896;
+            --secondary: #7B2CBF;
+            --dark: #0F172A;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #F8FAFC;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .main-logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 30px rgba(0, 168, 150, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #00A896, #9D4EDD);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #94A3B8;
+            text-transform: uppercase;
+        }
+
+        /* Sections */
+        section { margin-bottom: 3rem; }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        /* Grid Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.08); }
+
+        .card i { color: var(--primary); margin-bottom: 1rem; }
+
+        /* Tables & Lists */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: rgba(0, 168, 150, 0.15); color: var(--primary); }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Steps */
+        .step-list { list-style: none; }
+        .step-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+        }
+
+        .step-num {
+            background: var(--primary);
+            color: var(--dark);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: #64748B;
+        }
+
+        @media print {
+            body { background: white; color: black; padding: 0; }
+            .container { box-shadow: none; border: none; max-width: 100%; padding: 0; }
+            h1 { -webkit-text-fill-color: black; }
+            .card, .step-item { border: 1px solid #ccc; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="VigilSiddhi Logo" class="main-logo">
+        </div>
+        <h1>VigilSiddhi Transcoder</h1>
+        <p class="subtitle">Broadcast-Grade Media Engine</p>
+    </header>
+
+    <section id="intro">
+        <p>A high-performance, broadcast-grade MPEG-TS transcoding engine designed for reliable 24/7 stream processing. Supporting UDP, HTTP, and YouTube inputs with intelligent real-time monitoring.</p>
+    </section>
+
+    <section id="setup">
+        <h2 class="section-title"><i data-lucide="play-circle"></i> Getting Started</h2>
+        <div class="card">
+            <p>1. Execute <strong>VigilSiddhi.exe</strong> to initialize the engine.</p>
+            <p>2. Access the dashboard via browser at: <code style="color: var(--primary);">http://127.0.0.1:8000</code></p>
+        </div>
+    </section>
+
+    <section id="channels">
+        <h2 class="section-title"><i data-lucide="layers"></i> Managing Channels</h2>
+        <div class="step-list">
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div><strong>Create:</strong> Click (+) Add Channel and define your source (UDP/HTTP/YouTube).</div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div><strong>Deploy:</strong> Toggle the Start/Stop switch. Use <b>Auto-Resume</b> for 24/7 uptime.</div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div><strong>Modify:</strong> Stream must be <u>Stopped</u> before editing configuration.</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Protocol</th>
+                    <th>Input Format Example</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>UDP Multicast</td>
+                    <td><code>udp://239.1.1.1:1234</code></td>
+                    <td><span class="badge">Low Latency</span></td>
+                </tr>
+                <tr>
+                    <td>HLS / HTTP</td>
+                    <td><code>http://site.com/live.m3u8</code></td>
+                    <td><span class="badge">Adaptive</span></td>
+                </tr>
+                <tr>
+                    <td>Social</td>
+                    <td><code>youtube.com/watch?v=...</code></td>
+                    <td><span class="badge">Auto-Discovery</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="monitoring">
+        <h2 class="section-title"><i data-lucide="activity"></i> System Monitoring</h2>
+        <div class="grid">
+            <div class="card">
+                <i data-lucide="gauge"></i>
+                <h3>Telemetry</h3>
+                <p>Track real-time Bitrate, FPS, and individual CPU/Memory footprint per channel.</p>
+            </div>
+            <div class="card">
+                <i data-lucide="zap"></i>
+                <h3>Speed Ratio</h3>
+                <p>Ensure a consistent <strong>1.0x</strong> processing speed for real-time broadcast stability.</p>
+            </div>
+            <div class="card">
+                <i data-lucide="eye"></i>
+                <h3>Visual Health</h3>
+                <p>Dynamic thumbnails provide a visual confirmation of stream integrity every few seconds.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="licensing">
+        <h2 class="section-title"><i data-lucide="shield-check"></i> Licensing</h2>
+        <div class="card" style="border-left: 4px solid var(--secondary);">
+            <p>To activate, copy your <strong>Hardware ID (HWID)</strong> from the System Status page and send it to your provider to receive your <code>license.lic</code> file.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>VigilSiddhi Transcoder - Professional Video Processing Made Simple.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">&copy; 2026 VigilSiddhi Systems</p>
+    </footer>
+</div>
+
+<script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

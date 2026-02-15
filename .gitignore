@@ -1,0 +1,9 @@
+ffmpeg.exe
+ffprobe.exe
+dist/
+ffplay.exe
+build/
+*.exe
+*.pkg
+__pycache__/
+.env

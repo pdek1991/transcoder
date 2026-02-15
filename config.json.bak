@@ -1,0 +1,58 @@
+{
+    "system": {
+        "log_level": "INFO",
+        "http_port": 8000,
+        "auto_start": true
+    },
+    "ffmpeg_templates": {
+        "default": {
+            "global_opts": [
+                "-hide_banner",
+                "-loglevel",
+                "warning",
+                "-stats"
+            ],
+            "input_opts": [
+                "-reconnect",
+                "1",
+                "-reconnect_streamed",
+                "1",
+                "-reconnect_delay_max",
+                "5"
+            ],
+            "filter_complex": "[0:v]scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2[outv]",
+            "video_codec": "libx264",
+            "video_opts": [
+                "-preset",
+                "veryfast",
+                "-profile:v",
+                "high",
+                "-level",
+                "4.1"
+            ],
+            "audio_codec": "aac",
+            "audio_opts": [
+                "-b:a",
+                "128k",
+                "-ac",
+                "2"
+            ],
+            "output_format": "mpegts"
+        }
+    },
+    "channels": [
+        {
+            "id": 1771078238711,
+            "name": "test",
+            "input": "udp://239.1.1.1:1238",
+            "output": "udp://239.1.1.1:5008",
+            "interface": "",
+            "enabled": true,
+            "profile": {
+                "res": "720p",
+                "bitrate": "2000k",
+                "codec": "libx264"
+            }
+        }
+    ]
+}

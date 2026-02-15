@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VigilSiddhi Encoder</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        /* Fix for select dropdown visibility */
+        select option {
+            background-color: #222;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="/api/branding/logo" class="logo-img" onerror="this.style.display='none'">
+                <div>VIGIL<span class="highlight">SIDDHI</span></div>
+            </div>
+
+            <nav>
+                <button class="nav-btn active" onclick="showView('dashboard')">
+                    <span>⚡</span> Dashboard
+                </button>
+                <button class="nav-btn" onclick="showView('channels')">
+                    <span>📡</span> Channels
+                </button>
+                <button class="nav-btn" onclick="showView('logs')">
+                    <span>📜</span> System Logs
+                </button>
+                <button class="nav-btn" onclick="showView('license')">
+                    <span>🔑</span> License
+                </button>
+                <button class="nav-btn" onclick="showView('settings')">
+                    <span>⚙</span> Settings
+                </button>
+            </nav>
+
+            <div class="sys-status">
+                <div class="stat-row">
+                    <span>CPU</span>
+                    <div class="bar-bg">
+                        <div class="bar-fill" id="cpu-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <span>RAM</span>
+                    <div class="bar-bg">
+                        <div class="bar-fill" id="ram-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-row" style="margin-top:10px;">
+                    <span id="uptime-lbl">UP: 0s</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="view active">
+                <header>
+                    <h1>Operator Dashboard</h1>
+                </header>
+                <div class="channel-grid" id="dashboard-grid">
+                    <!-- Cards -->
+                </div>
+            </div>
+
+            <!-- Channels Config View -->
+            <div id="view-channels" class="view">
+                <header>
+                    <h1>Channel Management</h1>
+                </header>
+
+                <div
+                    style="background: rgba(255,255,255,0.02); padding:20px; border-radius:12px; border:1px solid rgba(255,255,255,0.05);">
+                    <p style="color:#888; margin-bottom:20px;">Manage your encoder channels here.</p>
+                    <button class="btn btn-primary" onclick="openAddModal()">+ New Channel</button>
+                </div>
+            </div>
+
+            <!-- Logs View -->
+            <div id="view-logs" class="view">
+                <header>
+                    <h1>System Event Log</h1>
+                </header>
+                <div class="term-window">
+                    <pre id="log-output">
+[INFO] System Started...
+[INFO] Monitoring Active...
+                    </pre>
+                </div>
+            </div>
+
+            <!-- License View -->
+            <div id="view-license" class="view">
+                <header>
+                    <h1>License Center</h1>
+                </header>
+                <div style="max-width:500px">
+                    <div id="lic-info">Loading...</div>
+
+                    <div style="margin-top:20px; background:rgba(0,0,0,0.3); padding:15px; border-radius:8px;">
+                        <div style="font-size:12px; color:#888; margin-bottom:5px;">SYSTEM HARDWARE ID (HWID)</div>
+                        <code id="display-hwid"
+                            style="display:block; font-size:14px; color:#fff; word-break:break-all;">Loading...</code>
+                        <button class="btn" style="margin-top:10px; font-size:12px; padding:5px 10px;"
+                            onclick="copyHWID()">Copy HWID</button>
+                    </div>
+
+                    <div style="margin-top:40px; border-top:1px solid #333; padding-top:20px;">
+                        <h4 style="margin:0 0 10px 0;">Install New License</h4>
+                        <input type="file" id="lic-upload-file" accept=".lic"
+                            style="color:#aaa; display:block; margin-bottom:15px;">
+                        <button class="btn btn-primary" onclick="uploadLicense()">Upload .LIC File</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="view-settings" class="view">
+                <header>
+                    <h1>System Settings</h1>
+                </header>
+                <div style="max-width:500px; background:rgba(0,0,0,0.2); padding:20px; border-radius:8px;">
+                    <div class="input-group">
+                        <label>Web Interface Port (Requires Restart)</label>
+                        <input type="number" id="sys-port" placeholder="8000">
+                    </div>
+                    <div class="input-group">
+                        <label>Log Level</label>
+                        <select id="sys-log">
+                            <option value="INFO">INFO</option>
+                            <option value="DEBUG">DEBUG</option>
+                            <option value="WARNING">WARNING</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="channel-modal" class="modal-overlay">
+        <div class="modal">
+            <h3 id="modal-title" style="margin-top:0">Add Channel</h3>
+
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" id="ch-name" placeholder="Channel Name">
+            </div>
+            <div class="input-group">
+                <label>Input (UDP, RTMP, SRT, HTTP, YouTube)</label>
+                <input type="text" id="ch-input" placeholder="udp://...">
+            </div>
+            <div class="input-group">
+                <label>Output</label>
+                <input type="text" id="ch-output" placeholder="srt://...">
+            </div>
+            <div class="input-group">
+                <label>Interface (Multicast Bind)</label>
+                <select id="ch-interface">
+                    <option value="">Auto (Default)</option>
+                </select>
+            </div>
+            <div class="input-group" style="display:flex; gap:10px;">
+                <div style="flex:1">
+                    <label>Resolution</label>
+                    <select id="ch-res">
+                        <option value="720p">720p HD</option>
+                        <option value="1080p">1080p FHD</option>
+                        <option value="SD">SD (576i)</option>
+                    </select>
+                </div>
+                <div style="flex:1">
+                    <label>Target Bitrate</label>
+                    <select id="ch-bitrate">
+                        <option value="2000k">2 Mbps</option>
+                        <option value="3000k">3 Mbps</option>
+                        <option value="4000k">4 Mbps</option>
+                        <option value="5000k">5 Mbps</option>
+                        <option value="6000k">6 Mbps</option>
+                        <option value="8000k">8 Mbps</option>
+                        <option value="10000k">10 Mbps</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="input-group" style="display:flex; gap:10px;">
+                <div style="flex:1">
+                    <label>Bitrate Mode</label>
+                     <select id="ch-mode" onchange="toggleVbrField()">
+                        <option value="cbr">CBR (Strict)</option>
+                        <option value="vbr">VBR (Controlled)</option>
+                    </select>
+                </div>
+                <div style="flex:1" id="vbr-group" style="opacity:0.5; pointer-events:none;">
+                     <label>Max Bitrate (VBR Peak)</label>
+                     <input type="text" id="ch-max-bitrate" placeholder="e.g. 6000k" disabled>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:20px;">
+                <button class="btn btn-primary" style="flex:1" onclick="submitChannelForm()">Save Channel</button>
+                <button class="btn btn-danger" style="flex:0.5" id="btn-delete" onclick="deleteChannel()"
+                    style="display:none">DEL</button>
+                <button class="btn" style="flex:1" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
